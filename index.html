@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IPL Fun Betting</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+      color: #fff;
+    }
+    header {
+      background: #0a1a3a;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .balance {
+      background: #ffc107;
+      color: #000;
+      margin: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .card {
+      background: #ffffff15;
+      margin: 15px;
+      padding: 15px;
+      border-radius: 12px;
+    }
+    .teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .team {
+      width: 45%;
+      background: #00000030;
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .team.selected {
+      border-color: #00e676;
+      background: #00e67630;
+    }
+    .vs {
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      background: #00c853;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .msg {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.7;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>🏏 IPL FUN BETTING</header>
+
+<div class="balance">
+  💰 Balance: <span id="balance">10000</span> Coins
+</div>
+
+<div class="card">
+  <h3>IPL Match</h3>
+
+  <div class="teams">
+    <div class="team" onclick="selectTeam('CSK',1.8)" id="CSK">
+      🦁 CSK<br>Odds 1.8
+    </div>
+
+    <div class="vs">VS</div>
+
+    <div class="team" onclick="selectTeam('MI',2.0)" id="MI">
+      🔵 MI<br>Odds 2.0
+    </div>
+  </div>
+
+  <input type="number" id="amount" placeholder="Enter Bet Amount">
+
+  <button onclick="placeBet()">PLACE FUN BET</button>
+
+  <div class="msg" id="msg"></div>
+</div>
+
+<footer>
+  Just for fun • No real money • IPL Style UI
+</footer>
+
+<script>
+let balance = 10000;
+let selectedTeam = null;
+let selectedOdds = 0;
+
+function selectTeam(team, odds) {
+  selectedTeam = team;
+  selectedOdds = odds;
+  document.getElementById("CSK").classList.remove("selected");
+  document.getElementById("MI").classList.remove("selected");
+  document.getElementById(team).classList.add("selected");
+}
+
+function placeBet() {
+  let amt = Number(document.getElementById("amount").value);
+  let msg = document.getElementById("msg");
+
+  if (!selectedTeam) {
+    msg.innerText = "❗ Select a team";
+    return;
+  }
+  if (amt <= 0 || amt > balance) {
+    msg.innerText = "❌ Invalid amount";
+    return;
+  }
+
+  let win = Math.random() > 0.5;
+
+  if (win) {
+    let winAmt = Math.floor(amt * selectedOdds);
+    balance += winAmt;
+    msg.innerText = "🎉 " + selectedTeam + " WON! +" + winAmt;
+  } else {
+    balance -= amt;
+    msg.innerText = "😢 " + selectedTeam + " LOST! -" + amt;
+  }
+
+  document.getElementById("balance").innerText = balance;
+}
+</script>
+
+</body>
+</html>
